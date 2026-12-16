@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+reports/
+data/*.csv
+!data/generate.py
+*.xlsx
+.venv/
