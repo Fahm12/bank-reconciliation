@@ -106,4 +106,17 @@ def write_workbook(result: ReconResult, path: str | Path, bank_total: Decimal, l
         unmatched_frame.to_excel(writer, sheet_name="Unmatched", index=False)
         suggestion_frame.to_excel(writer, sheet_name="Amount differences", index=False)
         duplicate_frame.to_excel(writer, sheet_name="Possible duplicates", index=False)
+        for sheet in writer.book.worksheets:
+            _format_sheet(sheet)
     return info
+
+
+def _format_sheet(sheet, max_width: int = 60) -> None:
+    """Readable columns, a frozen header row, and bold headers."""
+    for column in sheet.columns:
+        longest = max((len(str(cell.value)) for cell in column if cell.value is not None), default=8)
+        letter = column[0].column_letter
+        sheet.column_dimensions[letter].width = min(max(10, longest + 2), max_width)
+    for cell in sheet[1]:
+        cell.font = cell.font.copy(bold=True)
+    sheet.freeze_panes = "A2"
