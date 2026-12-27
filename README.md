@@ -1,5 +1,7 @@
 # bank-reconciliation
 
+**Built by Fahmy Waleed** · [LinkedIn](https://www.linkedin.com/in/fahmy-waleed/) · [GitHub](https://github.com/Fahm12)
+
 Match a bank statement export against an accounting ledger, and explain every
 line that does not match.
 
